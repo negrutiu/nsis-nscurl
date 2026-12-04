@@ -28,7 +28,7 @@ endif
 
 PROJECT  = NScurl
 BIN      = $(PROJECT).dll
-OBJ      = pluginapi.o main.o utils.o crypto.o curl.o queue.o gui.o resource.res
+OBJ      = pluginapi.o main.o utils.o crypto.o curl.o queue.o gui.o resource.rc.o
 INC      =
 ifeq ($(_config), debug)
 	LIB = -lcurl-d -lzsd
@@ -166,6 +166,6 @@ $(OUTDIR)/%.o: nsis/pluginapi.c
 	$(PREFIX)gcc $(CFLAGS) -o $@ -c $<
 
 # Compile .rc
-$(OUTDIR)/%.res: %.rc
+$(OUTDIR)/%.rc.o: %.rc
 	@echo
-	$(PREFIX)windres -o $@ -i $< -O coff --input-format=rc $(RCFLAGS)
+	$(PREFIX)windres -c 65001 -o $@ -i $< -O coff --input-format=rc $(RCFLAGS)
