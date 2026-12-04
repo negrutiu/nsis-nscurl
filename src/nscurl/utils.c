@@ -62,6 +62,23 @@ VOID TraceImpl( _In_z_ _Printf_format_string_ LPCTSTR pszFormat, _In_ ... )
 #endif
 
 
+OSVERSIONINFO MyWinVersion()
+{
+	OSVERSIONINFO ver = { 0 };
+#ifdef _UNICODE
+	typedef ULONG(WINAPI* TypeRtlGetVersion)(PRTL_OSVERSIONINFOW);
+	TypeRtlGetVersion fnRtlGetVersion = (TypeRtlGetVersion)GetProcAddress(GetModuleHandle(L"ntdll.dll"), "RtlGetVersion");
+	ver.dwOSVersionInfoSize = sizeof(ver);
+	if (!fnRtlGetVersion || fnRtlGetVersion(&ver) != ERROR_SUCCESS) {
+		GetVersionExW(&ver);
+	}
+#else
+	GetVersionEx(&ver);
+#endif
+	return ver;
+}
+
+
 //++ MySetThreadName
 void MySetThreadName( _In_ HANDLE hThread, _In_ LPCWSTR pszName )
 {
@@ -942,10 +959,7 @@ void MyFormatMilliseconds( _In_ curl_off_t iMillis, _Out_ LPTSTR pszStr, _In_ UL
 
 		if (iMillis < 0 || iDays > 30) {
 #ifdef _UNICODE
-#pragma warning(suppress: 4996)
-			DWORD winVer = GetVersion();
-			BYTE majorVer = LOBYTE(LOWORD(winVer));
-			if (majorVer >= 6 && bUseInfinitySign) {
+			if (MyWinVersion().dwMajorVersion >= 6 && bUseInfinitySign) {
 				lstrcpyn(pszStr, _T("\x221e"), (int)iStrMaxLen);  // infinity sign
 			} else {
 				lstrcpyn(pszStr, _T("--:--"), (int)iStrMaxLen);

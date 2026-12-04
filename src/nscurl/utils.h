@@ -30,7 +30,7 @@ VOID UtilsDestroy(void);
 		if ( !(expr)) { \
 			TCHAR szMsg[512]; \
 			TRACE( _T("  [!] %s, %s:%ld\n"), _T(#expr), _T( __FILE__ ), __LINE__ ); \
-			_sntprintf( szMsg, (int)ARRAYSIZE( szMsg ), _T("%s\n%s : %ld\n"), _T(#expr), _T( __FILE__ ), __LINE__ ); \
+			_sntprintf( szMsg, (int)ARRAYSIZE( szMsg ), _T("%s\n%s : %d\n"), _T(#expr), _T( __FILE__ ), __LINE__ ); \
 			if (MessageBox( NULL, szMsg, _T("ASSERT"), MB_ICONERROR|MB_OKCANCEL ) != IDOK) \
 				ExitProcess( 666 ); \
 		}
@@ -39,6 +39,9 @@ VOID UtilsDestroy(void);
 	#define assert(...)  ((VOID)0)
 	#define verify(expr) ((VOID)(expr))
 #endif
+
+/// \brief Operating system version information.
+OSVERSIONINFO MyWinVersion();
 
 //+ Memory
 /// We'll use global memory, to be compatible with NSIS API

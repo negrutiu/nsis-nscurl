@@ -343,19 +343,19 @@ static void CurlKeyValue(const char* string, const char* key, const char** value
 		while (isspace(*begin)) begin++;
 		const char* end;
 		for (end = begin; *end != '\0' && (!multiline || (*end != '\r' && *end != '\n')); end++);
-		_tprintf(_T("-- line: '%.*hs'\n"), (int)(end - begin), begin);
+		TRACE(_T("-- line: '%.*hs'\n"), (int)(end - begin), begin);
 		if (CompareStringA(CP_ACP, NORM_IGNORECASE, begin, keylen, key, -1) == CSTR_EQUAL) {
-			_tprintf(_T("   found key '%.*hs'\n"), keylen, begin);
+			TRACE(_T("   found key '%.*hs'\n"), keylen, begin);
 			for (begin += keylen; begin < end && isspace(*begin); begin++);
 			if (*begin == delimiter) {
-				_tprintf(_T("   found delimiter '%hc'\n"), *begin);
+				TRACE(_T("   found delimiter '%hc'\n"), *begin);
 				*valuebegin = begin + 1;
 				*valueend = end;
 				if (multiline) {
 					for (; *valuebegin < end && isspace(**valuebegin); (*valuebegin)++);	// trim \r, \n, \t, spaces
 					for (; *valueend > *valuebegin && isspace(*(*valueend - 1)); (*valueend)--);
 				}
-				_tprintf(_T("   found value '%.*hs' -- exit\n"), (int)(*valueend - *valuebegin), *valuebegin);
+				TRACE(_T("   found value '%.*hs' -- exit\n"), (int)(*valueend - *valuebegin), *valuebegin);
 				break;
 			}
 		}
@@ -709,6 +709,8 @@ void OpenSSLCollectCertificate(const X509_STORE_CTX* x509_ctx, PCURL_REQUEST pRe
 		pReq->Runtime.CertInfo.certinfo[pReq->Runtime.CertInfo.num_of_certs - 1] = curl_slist_append(pReq->Runtime.CertInfo.certinfo[pReq->Runtime.CertInfo.num_of_certs - 1], str); \
 		TRACE(_T("  %hs\n"), str); \
 		BIO_reset(mem)
+
+		DBG_UNREFERENCED_LOCAL_VARIABLE(len);
 
 		BIO_puts(mem, "error:");
 		BIO_printf(mem, "%d", X509_STORE_CTX_get_error(x509_ctx));
