@@ -16,13 +16,13 @@
 # Convert input to lowercase
 lower = $(subst A,a,$(subst B,b,$(subst C,c,$(subst D,d,$(subst E,e,$(subst F,f,$(subst G,g,$(subst H,h,$(subst I,i,$(subst J,j,$(subst K,k,$(subst L,l,$(subst M,m,$(subst N,n,$(subst O,o,$(subst P,p,$(subst Q,q,$(subst R,r,$(subst S,s,$(subst T,t,$(subst U,u,$(subst V,v,$(subst W,w,$(subst X,x,$(subst Y,y,$(subst Z,z,$1))))))))))))))))))))))))))
 ifneq ($(ARCH),)
-    _arch = $(call lower,$(ARCH))
+	_arch = $(call lower,$(ARCH))
 endif
 ifneq ($(CHAR),)
-    _char = $(call lower,$(CHAR))
+	_char = $(call lower,$(CHAR))
 endif
 ifneq ($(CONFIG),)
-    _config = $(call lower,$(CONFIG))
+	_config = $(call lower,$(CONFIG))
 endif
 
 
@@ -56,9 +56,9 @@ VCPKG_INSTALLED = ../../vcpkg/repository/installed/$(VCPKG_TRIPLET)
 
 INC += -I$(VCPKG_INSTALLED)/include -I$(VCPKG_INSTALLED)/include/openssl
 ifeq ($(_config), debug)
-    LIB += -L$(VCPKG_INSTALLED)/debug/lib
+	LIB += -L$(VCPKG_INSTALLED)/debug/lib
 else
-    LIB += -L$(VCPKG_INSTALLED)/lib
+	LIB += -L$(VCPKG_INSTALLED)/lib
 endif
 
 # ARCH
@@ -93,22 +93,20 @@ else
 	RCFLAGS += -DNDEBUG
 endif
 
-# -no-rtti : remove if dynamic_cast is needed
 CFLAGS += \
 	-mdll \
 	-fPIE \
 	-ffunction-sections \
 	-fdata-sections \
-    -fno-rtti \
-    -Wall \
-    -Wno-unused-function \
+	-Wall \
+	-Wno-unused-function \
 	$(INC) \
 	$(CUSTOM_CFLAGS)
 
 LDFLAGS += \
 	$(CFLAGS) \
 	-static \
-    -pie \
+	-pie \
 	-Wl,--gc-sections \
 	-Wl,--nxcompat \
 	-Wl,--dynamicbase \
