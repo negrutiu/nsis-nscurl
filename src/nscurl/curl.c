@@ -44,8 +44,6 @@ void CurlRequestDestroy(_Inout_ PCURL_REQUEST pReq)
 	MyFree(pReq->pszProxyPass);
 	MyFree(pReq->pszUser);
 	MyFree(pReq->pszPass);
-	MyFree(pReq->pszTlsUser);
-	MyFree(pReq->pszTlsPass);
 	curl_slist_free_all(pReq->pOutHeaders);
 	curl_slist_free_all(pReq->pPostVars);
 	IDataDestroy(&pReq->Data);
@@ -556,13 +554,6 @@ ULONG CurlParseRequestParam( _In_ ULONG iParamIndex, _In_ LPTSTR pszParam, _In_ 
 						pReq->pszPass = MyStrDup( eT2A, pszParam );
 				}
 			}
-		}
-	} else if (lstrcmpi( pszParam, _T( "/TLSAUTH" ) ) == 0) {
-		if (popstring( pszParam ) == NOERROR) {
-			// TODO: Encrypt user/pass/token in memory
-			pReq->pszTlsUser = MyStrDup( eT2A, pszParam );
-			if (popstring( pszParam ) == NOERROR)
-				pReq->pszTlsPass = MyStrDup( eT2A, pszParam );
 		}
 	} else if (lstrcmpi( pszParam, _T( "/SECURITY" ) ) == 0) {
 		if (popstring( pszParam ) == NOERROR) {
@@ -1598,13 +1589,6 @@ void CurlTransfer( _In_ PCURL_REQUEST pReq )
 				curl_easy_setopt( curl, CURLOPT_PROXYAUTH, CURLAUTH_BASIC);
 				curl_easy_setopt( curl, CURLOPT_PROXYUSERNAME, pReq->pszProxyUser );		// TODO: Store it encrypted
 				curl_easy_setopt( curl, CURLOPT_PROXYPASSWORD, pReq->pszProxyPass );		// TODO: Store it encrypted
-			}
-
-			/// TLS Authentication
-			if (pReq->pszTlsUser && pReq->pszTlsPass) {
-				curl_easy_setopt( curl, CURLOPT_TLSAUTH_TYPE, "SRP" );
-				curl_easy_setopt( curl, CURLOPT_TLSAUTH_USERNAME, pReq->pszTlsUser );		// TODO: Store it encrypted
-				curl_easy_setopt( curl, CURLOPT_TLSAUTH_PASSWORD, pReq->pszTlsPass );		// TODO: Store it encrypted
 			}
 
 			/// HTTP Authentication

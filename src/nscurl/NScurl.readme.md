@@ -275,17 +275,6 @@ Disabled by default.
 
 For more information visit libcurl [CURLOPT_HTTPAUTH](https://curl.haxx.se/libcurl/c/CURLOPT_HTTPAUTH.html) documentation.
 
-### /TLSAUTH
-```
-/TLSAUTH user pass
-```
-
-[TLS-SRP](https://en.wikipedia.org/wiki/TLS-SRP) (Secure Remote Password) authentication.  
-For more information visit libcurl [CURLOPT_TLSAUTH_TYPE](https://curl.haxx.se/libcurl/c/CURLOPT_TLSAUTH_TYPE.html) documentation.
-
-> [!caution]
-> `user` and `pass` must be cleartext and unescaped
-
 ### /HEADER
 ```
 /HEADER header(s)

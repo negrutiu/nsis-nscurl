@@ -28,8 +28,6 @@ typedef struct _CURL_REQUEST {
 	int			iAuthType;				/// can be 0
 	LPCSTR		pszUser;				/// can be NULL
 	LPCSTR		pszPass;				/// can be NULL. Represents OAuth 2.0 token if iAuthType is CURLAUTH_BEARER
-	LPCSTR		pszTlsUser;				/// can be NULL
-	LPCSTR		pszTlsPass;				/// can be NULL
 	struct curl_slist	*pOutHeaders;	/// can be NULL
 	struct curl_slist	*pPostVars;		/// can be NULL
 	IDATA		Data;					/// can be empty. Input string/buffer/file
