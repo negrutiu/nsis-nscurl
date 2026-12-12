@@ -1,21 +1,22 @@
 diff --git a/lib/curlx/winapi.c b/lib/curlx/winapi.c
 --- a/lib/curlx/winapi.c
 +++ b/lib/curlx/winapi.c
-@@ -106,6 +106,8 @@
+@@ -105,6 +105,9 @@
+ }
  
  #ifndef WITHOUT_LIBCURL
- 
-+#if (_WIN32_WINNT >= _WIN32_WINNT_VISTA)    /* [nscurl] original implementation using BCrypt calls */
++ 
++#if (_WIN32_WINNT >= _WIN32_WINNT_VISTA)    /* [nscurl] original implementation using BCrypt API */
 +
  #include <bcrypt.h>
- #ifndef STATUS_SUCCESS
- #define STATUS_SUCCESS ((NTSTATUS)0x00000000L)
-@@ -121,6 +123,30 @@
+ 
+ CURLcode curlx_win32_random(unsigned char *entropy, size_t length)
+@@ -117,6 +120,30 @@
  
    return CURLE_OK;
  }
 +
-+#else   /* [nscurl] legacy implementation using CryptoAPI calls (targets nt4..xp) */
++#else   /* [nscurl] legacy implementation using CryptoAPI (nt4..xp) */
 +
 +#include <wincrypt.h>
 +

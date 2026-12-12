@@ -4,12 +4,11 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO curl/curl
     REF ${curl_version}
-    SHA512 e1003f374675a6ae50463995a6c705208c4247120093f1fcccf030847161235b3dfc0e40927114ccbc5b4530893990ccb96ec15400ffe4bcb275d26a0499f10e
+    SHA512 9a045048a71a88dadb655553b283e7a8747588d662be9f3dc712da608768ccb00356cd755cc76afcd5d7782e805962e18399440544f8df486069ab42e400f882
     HEAD_REF master
     PATCHES
         dependencies.patch
         nscurl/curl_setup.patch            # nscurl: include "nscurl_setup.h"
-        nscurl/curl_toolhelp.diff           # nscurl: no Tool Help calls (i.e. CreateToolhelp32Snapshot). inexistent in NT4, unneeded by nscurl
         nscurl/curl_wspiapi.diff            # nscurl: fix linking to Ws2_32!getaddrinfo and Ws2_32!freeaddrinfo when _WIN32_WINNT <= 0x0500
         nscurl/curl_cmakelists.patch        # nscurl: _WIN32_WINNT >= Vista restriction
         nscurl/curl_lib_curl_threads_h.patch     # nscurl: prevent using CONDITYION_VARIABLE in NT4 builds
